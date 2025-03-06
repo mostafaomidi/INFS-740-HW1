@@ -1,0 +1,68 @@
+First approach:
+1. Install Homebrew
+Run the following command in Terminal:
+
+
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+This will install Homebrew on your Mac.
+2. Add Homebrew to Your PATH
+After installation, add Homebrew to your system's PATH variable:
+For Apple Silicon (M1, M2, M3) Macs:
+
+
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zshrc
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+For Intel Macs (if applicable):
+
+echo 'eval "$(/usr/local/bin/brew shellenv)"' >> ~/.zshrc
+eval "$(/usr/local/bin/brew shellenv)"
+
+3. Verify Homebrew Installation
+Run:
+
+
+brew --version
+
+If you see a version number (e.g., Homebrew 4.0.0), then Homebrew is successfully installed.
+4. Retry Installing Zorba
+Once Homebrew is set up, try installing Zorba again:
+
+brew install zorba
+
+
+then:
+
+For Homebrew Zorba(terminal):-
+
+Step1;-There are the Dependencies:-
+brew install cmake boost icu4c xerces-c xqilla libcurl
+
+
+Step2:-Clone the Zorba Repository;-
+git clone https://github.com/28msec/zorba.git
+
+cd zorba
+
+
+Step3:-Create a Build Directory:-
+mkdir build
+
+cd build
+
+
+
+Step4:-Configure and Compile:-
+cmake ..
+
+make -j$(sysctl -n hw.ncpu)
+
+Step4:-Install Zorba
+sudo make install
+
+
+Step5:-Verify Installation:-
+zorba -v
+
+-

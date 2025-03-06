@@ -1,0 +1,45 @@
+declare function mm:stusatClPre($ssn,$cl,$univDB){
+    let $class := $univDB.tables.class[]
+    return
+        every $c in $class
+        satisfies
+            if ($c.class =$cl)
+            then mm:stSatCoursePre($ssn,$c.dcode,$c.cno,$univDB)
+            else true
+
+};
+
+declare function mm:stSatCoursePre($ssn,$dcode,$cno,$univDB){
+
+    let $prereq := $univDB.tables.prereq[], $transcript:= $univDB.tables.transcript[]
+    return (
+        every $p in $prereq
+        satisfies
+            if($p.dcode=$dcode and $p.cno=$cno)
+            then some $t in $transcript
+                satisfies(
+                    $t.ssn=$ssn and $t.dcode=$p.pcode and $t.cno=$p.pno and
+                    ($t.grade= "A" or $t.grade="B")
+                )
+            else true
+            
+            )
+
+};
+
+let $boolQuery_f :=
+    every $s in $student, $e in$enrollment
+    satisfies
+        if ($.major = "CS" and $s.ssn=$e.ssn)
+        then mm:stusatClPre($s.ssn,$e.class,$univDB)
+        else true
+        
+let $dataQuery_e := [
+    for $s in $student
+    where $s.name ="John" and
+        (some in $e in $enrollment
+         satisfies $s.ssn=$e.ssn and not (mm:stusatClPre($s.ssn,$e.class,$univDB))   
+        )
+    order by $s.ssn
+    return $s
+    ]
